@@ -47,5 +47,10 @@
     "psr-4": {
       "Patchlevel\\EventSourcingPsalmPlugin\\Tests\\": "tests/"
     }
+  },
+  "extra": {
+    "psalm": {
+      "pluginClass": "Patchlevel\\EventSourcingPsalmPlugin\\Plugin"
+    }
   }
 }
