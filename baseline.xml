@@ -6,12 +6,30 @@
     </UnusedClass>
   </file>
   <file src="tests/Invalid/EdgeCases.php">
+    <RecordThatInApply>
+      <code><![CDATA[$this->hook()]]></code>
+      <code><![CDATA[$this->recordThat(new NameChanged('invalid closure'))]]></code>
+    </RecordThatInApply>
     <StateWriteOutsideApply>
       <code><![CDATA[$o->name]]></code>
       <code><![CDATA[$this->name]]></code>
     </StateWriteOutsideApply>
   </file>
+  <file src="tests/Invalid/PersonalInformation.php">
+    <MissingConstructor>
+      <code><![CDATA[$name]]></code>
+    </MissingConstructor>
+    <RecordThatInApply>
+      <code><![CDATA[$this->recordThat(new NameChanged($event->name))]]></code>
+    </RecordThatInApply>
+  </file>
   <file src="tests/Invalid/Profile.php">
+    <RecordThatInApply>
+      <code><![CDATA[$this->deeplyHiddenRecordThat($event)]]></code>
+      <code><![CDATA[$this->hiddenRecordThat($event)]]></code>
+      <code><![CDATA[$this->recordThat(new ProfileCreated($event->id, $event->name))]]></code>
+      <code><![CDATA[$this->traitHiddenRecordThat($event)]]></code>
+    </RecordThatInApply>
     <StateWriteOutsideApply>
       <code><![CDATA[$self->name]]></code>
       <code><![CDATA[$this->count]]></code>

@@ -30,5 +30,8 @@ final class Plugin implements PluginEntryPointInterface
 
         class_exists(UnusedProperty::class);
         $registration->registerHooksFromClass(UnusedProperty::class);
+
+        class_exists(DontRecordWhenApplying::class);
+        $registration->registerHooksFromClass(DontRecordWhenApplying::class);
     }
 }
