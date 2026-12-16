@@ -5,6 +5,35 @@
       <code><![CDATA[Plugin]]></code>
     </UnusedClass>
   </file>
+  <file src="tests/Invalid/EdgeCases.php">
+    <StateWriteOutsideApply>
+      <code><![CDATA[$o->name]]></code>
+      <code><![CDATA[$this->name]]></code>
+    </StateWriteOutsideApply>
+  </file>
+  <file src="tests/Invalid/Profile.php">
+    <StateWriteOutsideApply>
+      <code><![CDATA[$self->name]]></code>
+      <code><![CDATA[$this->count]]></code>
+      <code><![CDATA[$this->count]]></code>
+      <code><![CDATA[$this->count]]></code>
+      <code><![CDATA[$this->items]]></code>
+      <code><![CDATA[$this->items]]></code>
+      <code><![CDATA[$this->items]]></code>
+      <code><![CDATA[$this->name]]></code>
+      <code><![CDATA[$this->name]]></code>
+      <code><![CDATA[$this->name]]></code>
+      <code><![CDATA[self::$instances]]></code>
+    </StateWriteOutsideApply>
+    <UnusedProperty>
+      <code><![CDATA[$lastName]]></code>
+    </UnusedProperty>
+  </file>
+  <file src="tests/Valid/EventCollector.php">
+    <PossiblyUnusedMethod>
+      <code><![CDATA[events]]></code>
+    </PossiblyUnusedMethod>
+  </file>
   <file src="tests/Valid/ProfileProjection.php">
     <UnusedClass>
       <code><![CDATA[ProfileProjection]]></code>

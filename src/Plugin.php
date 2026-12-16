@@ -24,5 +24,8 @@ final class Plugin implements PluginEntryPointInterface
 
         class_exists(MarkEntryPoints::class);
         $registration->registerHooksFromClass(MarkEntryPoints::class);
+
+        class_exists(DontWriteStateWhenNotApplying::class);
+        $registration->registerHooksFromClass(DontWriteStateWhenNotApplying::class);
     }
 }
