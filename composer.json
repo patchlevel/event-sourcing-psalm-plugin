@@ -2,12 +2,15 @@
   "name": "patchlevel/event-sourcing-psalm-plugin",
   "type": "psalm-plugin",
   "license": "MIT",
-  "description": "psalm plugin for patchlevel/event-sourcing",
+  "description": "Psalm that understands your aggregates and catches event sourcing mistakes before runtime",
   "keywords": [
+    "patchlevel",
     "event-sourcing",
-    "psalm"
+    "psalm",
+    "static-analysis",
+    "aggregate"
   ],
-  "homepage": "https://github.com/patchlevel/event-sourcing-psalm-plugin",
+  "homepage": "https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest",
   "authors": [
     {
       "name": "Daniel Badura",
@@ -27,7 +30,8 @@
   "require-dev": {
     "patchlevel/coding-standard": "^1.3.0",
     "patchlevel/event-sourcing": "^3.4.0",
-    "roave/security-advisories": "dev-master"
+    "roave/security-advisories": "dev-master",
+    "wnx/commonmark-markdown-renderer": "^1.6"
   },
   "config": {
     "preferred-install": {

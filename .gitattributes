@@ -1,0 +1,14 @@
+*.php text eol=lf
+*.phpt text eol=lf
+/.gitattributes export-ignore
+/.github/ export-ignore
+/.gitignore export-ignore
+/composer.lock export-ignore
+/docs/ export-ignore
+/phpcs.xml.dist export-ignore
+/bin/ export-ignore
+/psalm.xml export-ignore
+/baseline.xml export-ignore
+/tests/ export-ignore
+/Makefile export-ignore
+/renovate.json export-ignore
