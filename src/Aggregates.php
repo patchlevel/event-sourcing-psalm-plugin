@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Patchlevel\EventSourcingPsalmPlugin;
 
 use Patchlevel\EventSourcing\Aggregate\AggregateRoot;
+use Patchlevel\EventSourcing\Aggregate\ChildAggregate;
 use Patchlevel\EventSourcing\Attribute\Apply;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\ArrayDimFetch;
@@ -31,6 +32,12 @@ final class Aggregates
     public static function isAggregateRoot(Codebase $codebase, string $class): bool
     {
         return $codebase->classImplements($class, AggregateRoot::class);
+    }
+
+    public static function isAggregate(Codebase $codebase, string $class): bool
+    {
+        return self::isAggregateRoot($codebase, $class)
+            || $codebase->classImplements($class, ChildAggregate::class);
     }
 
     public static function isApplyMethod(MethodStorage $method): bool

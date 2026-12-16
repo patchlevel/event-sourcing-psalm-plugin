@@ -25,6 +25,9 @@
       <code><![CDATA[$this->name]]></code>
       <code><![CDATA[self::$instances]]></code>
     </StateWriteOutsideApply>
+    <UnusedAggregateProperty>
+      <code><![CDATA[$email]]></code>
+    </UnusedAggregateProperty>
     <UnusedProperty>
       <code><![CDATA[$lastName]]></code>
     </UnusedProperty>

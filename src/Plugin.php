@@ -27,5 +27,8 @@ final class Plugin implements PluginEntryPointInterface
 
         class_exists(DontWriteStateWhenNotApplying::class);
         $registration->registerHooksFromClass(DontWriteStateWhenNotApplying::class);
+
+        class_exists(UnusedProperty::class);
+        $registration->registerHooksFromClass(UnusedProperty::class);
     }
 }
