@@ -11,7 +11,7 @@ use SimpleXMLElement;
 
 use function class_exists;
 
-class Plugin implements PluginEntryPointInterface
+final class Plugin implements PluginEntryPointInterface
 {
     #[Override]
     public function __invoke(RegistrationInterface $registration, SimpleXMLElement|null $config = null): void
@@ -21,5 +21,17 @@ class Plugin implements PluginEntryPointInterface
 
         class_exists(SubscribeAttribute::class);
         $registration->registerHooksFromClass(SubscribeAttribute::class);
+
+        class_exists(MarkEntryPoints::class);
+        $registration->registerHooksFromClass(MarkEntryPoints::class);
+
+        class_exists(DontWriteStateWhenNotApplying::class);
+        $registration->registerHooksFromClass(DontWriteStateWhenNotApplying::class);
+
+        class_exists(UnusedProperty::class);
+        $registration->registerHooksFromClass(UnusedProperty::class);
+
+        class_exists(DontRecordWhenApplying::class);
+        $registration->registerHooksFromClass(DontRecordWhenApplying::class);
     }
 }

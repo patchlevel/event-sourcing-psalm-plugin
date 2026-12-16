@@ -34,8 +34,18 @@ final class Profile extends BasicAggregateRoot
         return $this->id;
     }
 
-    public function name(): string
+    public function rename(string $name): void
     {
-        return $this->name;
+        if ($this->name === $name) {
+            return;
+        }
+
+        $this->recordThat(new NameChanged($name));
+    }
+
+    #[Apply]
+    protected function applyNameChanged(NameChanged $event): void
+    {
+        $this->name = $event->name;
     }
 }
