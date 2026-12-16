@@ -5,21 +5,6 @@
       <code><![CDATA[Plugin]]></code>
     </UnusedClass>
   </file>
-  <file src="tests/Valid/NameChanged.php">
-    <UnusedClass>
-      <code><![CDATA[NameChanged]]></code>
-    </UnusedClass>
-  </file>
-  <file src="tests/Valid/Profile.php">
-    <UnusedClass>
-      <code><![CDATA[Profile]]></code>
-    </UnusedClass>
-  </file>
-  <file src="tests/Valid/ProfileCreated.php">
-    <UnusedClass>
-      <code><![CDATA[ProfileCreated]]></code>
-    </UnusedClass>
-  </file>
   <file src="tests/Valid/ProfileProjection.php">
     <UnusedClass>
       <code><![CDATA[ProfileProjection]]></code>

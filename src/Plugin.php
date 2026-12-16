@@ -21,5 +21,8 @@ final class Plugin implements PluginEntryPointInterface
 
         class_exists(SubscribeAttribute::class);
         $registration->registerHooksFromClass(SubscribeAttribute::class);
+
+        class_exists(MarkEntryPoints::class);
+        $registration->registerHooksFromClass(MarkEntryPoints::class);
     }
 }
