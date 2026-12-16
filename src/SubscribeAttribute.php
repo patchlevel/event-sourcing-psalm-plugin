@@ -15,7 +15,7 @@ use Psalm\Type\Atomic\TNamedObject;
 
 use function array_values;
 
-class SubscribeAttribute implements AfterClassLikeVisitInterface
+final class SubscribeAttribute implements AfterClassLikeVisitInterface
 {
     #[Override]
     public static function afterClassLikeVisit(AfterClassLikeVisitEvent $event): void
@@ -78,7 +78,7 @@ class SubscribeAttribute implements AfterClassLikeVisitInterface
                 continue;
             }
 
-            $atomicType = self::firstAtomicType($type);
+            $atomicType = array_values($type->getAtomicTypes())[0];
 
             if (!$atomicType instanceof Type\Atomic\TLiteralClassString) {
                 continue;
@@ -88,12 +88,5 @@ class SubscribeAttribute implements AfterClassLikeVisitInterface
         }
 
         return $events;
-    }
-
-    private static function firstAtomicType(Type\Union $union): Type\Atomic|null
-    {
-        $types = array_values($union->getAtomicTypes());
-
-        return $types[0] ?? null;
     }
 }

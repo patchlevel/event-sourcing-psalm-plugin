@@ -11,7 +11,7 @@ use SimpleXMLElement;
 
 use function class_exists;
 
-class Plugin implements PluginEntryPointInterface
+final class Plugin implements PluginEntryPointInterface
 {
     #[Override]
     public function __invoke(RegistrationInterface $registration, SimpleXMLElement|null $config = null): void

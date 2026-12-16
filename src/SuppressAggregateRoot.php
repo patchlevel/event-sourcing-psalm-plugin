@@ -11,7 +11,7 @@ use Psalm\Plugin\EventHandler\Event\AfterClassLikeVisitEvent;
 
 use function is_a;
 
-class SuppressAggregateRoot implements AfterClassLikeVisitInterface
+final class SuppressAggregateRoot implements AfterClassLikeVisitInterface
 {
     #[Override]
     public static function afterClassLikeVisit(AfterClassLikeVisitEvent $event): void
