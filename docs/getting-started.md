@@ -244,8 +244,22 @@ This also applies to helper methods inside the aggregate: a private method that 
 
 ## Configuration
 
-All rules are enabled by default. You can deactivate single rules in your `psalm.xml`,
-the same way you configure other Psalm issues:
+All features are enabled by default. You can turn off single features in the configuration of the plugin
+in your `psalm.xml`:
+
+```xml
+<plugins>
+    <pluginClass class="Patchlevel\EventSourcingPsalmPlugin\Plugin">
+        <propertyInitialization>false</propertyInitialization>
+        <applyMethodUsage>false</applyMethodUsage>
+        <subscribeMessageType>false</subscribeMessageType>
+        <unusedProperty>false</unusedProperty>
+        <noRecordThatWhenApplying>false</noRecordThatWhenApplying>
+        <noStateWriteWhenNotApplying>false</noStateWriteWhenNotApplying>
+    </pluginClass>
+</plugins>
+```
+The rules that report issues can also be configured the same way as other Psalm issues:
 
 ```xml
 <issueHandlers>
