@@ -296,6 +296,47 @@ The rule reports:
 * a private apply method in a class that extends `BasicAggregateRoot`, because the library calls it from there,
 * an apply method of a child aggregate that is not public.
 
+## Missing apply methods
+
+Recording an event also applies it. If the aggregate has no apply method for the event, the library
+throws `ApplyMethodNotFound`. The plugin reports the `recordThat()` call:
+
+```php
+use Patchlevel\EventSourcing\Aggregate\BasicAggregateRoot;
+use Patchlevel\EventSourcing\Aggregate\Uuid;
+use Patchlevel\EventSourcing\Attribute\Apply;
+use Patchlevel\EventSourcing\Attribute\Id;
+
+final class Profile extends BasicAggregateRoot
+{
+    #[Id]
+    private Uuid $id;
+
+    public function changeName(string $name): void
+    {
+        $this->recordThat(new NameChanged($name)); // reported
+    }
+
+    #[Apply]
+    protected function applyProfileCreated(ProfileCreated $event): void
+    {
+        $this->id = $event->id;
+    }
+}
+```
+Running Psalm now produces:
+
+```
+ERROR: MissingApply - Aggregate Profile records NameChanged, but has no #[Apply] method
+for this event.
+```
+Add an apply method, or list the event in `#[SuppressMissingApply]` if the aggregate does not need it.
+Apply methods of child aggregates and of aggregates named in `#[SharedApplyContext]` count as well.
+
+:::note
+Apply methods are found by the exact class of the event. The rule therefore only checks calls where this class is certain: a `new` expression or a variable whose class is final.
+:::
+
 ## Configuration
 
 All features are enabled by default. You can turn off single features in the configuration of the plugin
@@ -311,6 +352,7 @@ in your `psalm.xml`:
         <noRecordThatWhenApplying>false</noRecordThatWhenApplying>
         <noStateWriteWhenNotApplying>false</noStateWriteWhenNotApplying>
         <invalidApply>false</invalidApply>
+        <missingApply>false</missingApply>
     </pluginClass>
 </plugins>
 ```
@@ -322,6 +364,7 @@ The rules that report issues can also be configured the same way as other Psalm 
     <PluginIssue name="RecordThatInApply" errorLevel="suppress"/>
     <PluginIssue name="StateWriteOutsideApply" errorLevel="suppress"/>
     <PluginIssue name="InvalidApply" errorLevel="suppress"/>
+    <PluginIssue name="MissingApply" errorLevel="suppress"/>
 </issueHandlers>
 ```
 To ignore a single finding, use `@psalm-suppress` with the same name, for example `@psalm-suppress StateWriteOutsideApply`.
@@ -330,8 +373,8 @@ To ignore a single finding, use `@psalm-suppress` with the same name, for exampl
 
 With the plugin enabled, Psalm understands your aggregates and subscribers: it stops complaining about properties that are
 initialized through events, it knows that apply methods are used, and it knows the event inside of a message. It also
-reports properties that no apply method ever writes, events that are recorded in an apply method, and aggregate state that
-is written outside an apply method.
+reports properties that no apply method ever writes, events that are recorded in an apply method or without one,
+apply methods the library cannot use, and aggregate state that is written outside an apply method.
 
 ## Learn more
 

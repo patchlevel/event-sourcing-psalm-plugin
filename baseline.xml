@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="7.42.0@deecc8e86e48a33d1e9f6ac199041085344def1d">
-  <file src="src/ApplyMethods.php">
-    <PossiblyUnusedProperty>
-      <code><![CDATA[$events]]></code>
-    </PossiblyUnusedProperty>
-  </file>
   <file src="src/Plugin.php">
     <UnusedClass>
       <code><![CDATA[Plugin]]></code>
@@ -37,6 +32,10 @@
       <code><![CDATA[withoutParameter]]></code>
       <code><![CDATA[withoutType]]></code>
     </InvalidApply>
+    <MissingApply>
+      <code><![CDATA[$self->recordThat(new NameChanged($name))]]></code>
+      <code><![CDATA[$this->recordThat($event)]]></code>
+    </MissingApply>
   </file>
   <file src="tests/Invalid/PersonalInformation.php">
     <MissingConstructor>

@@ -14,6 +14,7 @@
 * [Recording in apply methods](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#recording-in-apply-methods) is reported as an error, because recording events while replaying them leads to duplicated events.
 * [Writing state outside apply methods](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#writing-state-outside-apply-methods) is reported as an error, because state that is not derived from an event is lost when the aggregate is reloaded.
 * [Invalid apply methods](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#invalid-apply-methods) are reported, because the library refuses to load an aggregate whose apply methods it cannot map to events.
+* [Missing apply methods](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#missing-apply-methods) are reported when an aggregate records an event it cannot apply, because the library throws in that case.
 
 ## Installation
 
