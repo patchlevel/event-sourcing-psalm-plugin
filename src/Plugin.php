@@ -24,6 +24,7 @@ final class Plugin implements PluginEntryPointInterface
         'noStateWriteWhenNotApplying' => DontWriteStateWhenNotApplying::class,
         'unusedProperty' => UnusedProperty::class,
         'noRecordThatWhenApplying' => DontRecordWhenApplying::class,
+        'invalidApply' => InvalidApplyMethod::class,
     ];
 
     #[Override]

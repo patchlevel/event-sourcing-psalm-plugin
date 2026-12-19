@@ -13,6 +13,7 @@
 * [Unused properties](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#unused-properties) are reported when no apply method writes them, because such a property can never receive state from an event.
 * [Recording in apply methods](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#recording-in-apply-methods) is reported as an error, because recording events while replaying them leads to duplicated events.
 * [Writing state outside apply methods](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#writing-state-outside-apply-methods) is reported as an error, because state that is not derived from an event is lost when the aggregate is reloaded.
+* [Invalid apply methods](https://patchlevel.dev/docs/event-sourcing-psalm-plugin/latest/getting-started#invalid-apply-methods) are reported, because the library refuses to load an aggregate whose apply methods it cannot map to events.
 
 ## Installation
 
