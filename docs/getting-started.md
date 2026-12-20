@@ -482,7 +482,8 @@ To ignore a single finding, use `@psalm-suppress` with the same name, for exampl
 With the plugin enabled, Psalm understands your aggregates and subscribers: it stops complaining about properties that are
 initialized through events, it knows that apply methods are used, and it knows the event inside of a message. It also
 reports properties that no apply method ever writes, events that are recorded in an apply method or without one,
-apply methods the library cannot use, and aggregate state that is written outside an apply method.
+apply methods, handlers and subscribers the library cannot use, and aggregate state that is written outside an
+apply method.
 
 ## Learn more
 
