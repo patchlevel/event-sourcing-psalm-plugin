@@ -337,6 +337,110 @@ Apply methods of child aggregates and of aggregates named in `#[SharedApplyConte
 Apply methods are found by the exact class of the event. The rule therefore only checks calls where this class is certain: a `new` expression or a variable whose class is final.
 :::
 
+## Invalid handlers
+
+The command bus and the query bus find their handlers by the `#[Handle]` and `#[Answer]` attributes and read
+the command or query from the first parameter. A method they cannot use fails when the bus is built or when
+the command is dispatched. The plugin reports these mistakes:
+
+```php
+use Patchlevel\EventSourcing\Aggregate\BasicAggregateRoot;
+use Patchlevel\EventSourcing\Aggregate\Uuid;
+use Patchlevel\EventSourcing\Attribute\Apply;
+use Patchlevel\EventSourcing\Attribute\Handle;
+use Patchlevel\EventSourcing\Attribute\Id;
+
+final class ChangeName
+{
+    public function __construct(
+        public readonly Uuid $id, // the #[Id] attribute is missing
+        public readonly string $name,
+    ) {
+    }
+}
+
+final class Profile extends BasicAggregateRoot
+{
+    #[Id]
+    private Uuid $id;
+
+    #[Handle]
+    public function changeName(ChangeName $command): void // reported
+    {
+        $this->recordThat(new NameChanged($command->name));
+    }
+
+    #[Apply]
+    protected function applyProfileCreated(ProfileCreated $event): void
+    {
+        $this->id = $event->id;
+    }
+}
+```
+Running Psalm now produces:
+
+```
+ERROR: InvalidHandler - Command ChangeName handled by changeName() needs a property with the #[Id] attribute,
+the aggregate is loaded by it.
+```
+The rule reports for every handler:
+
+* a `#[Handle]` method without a command class, neither in the attribute nor as the type of the first parameter. The type has to be a class, an interface or a union of those, nullable types are not supported,
+* an `#[Answer]` method without a query class. Here the type has to be a single class or interface, a union is not supported.
+
+For handlers in aggregates it also reports:
+
+* a command without a property with the `#[Id]` attribute, or with one that cannot be an `AggregateRootId`, if the handler is not static,
+* a static handler that does not return the aggregate,
+* a further parameter that is neither a class nor has the `#[Inject]` attribute, because it is filled with a service. The `#[Autowire]` attributes of Symfony are accepted too, the bundle supports them.
+
+Handlers in other classes are called directly by the library. For them it reports:
+
+* a method that is not public,
+* a required parameter after the command or query.
+
+## Invalid subscribers
+
+The library reads the methods of a subscriber the first time it is used and throws if the attributes do not fit
+together. The plugin checks every class with the `#[Subscriber]`, `#[Projector]` or `#[Processor]` attribute:
+
+```php
+use Patchlevel\EventSourcing\Attribute\Projector;
+use Patchlevel\EventSourcing\Attribute\Subscribe;
+
+#[Projector('profile')]
+final class ProfileProjector
+{
+    #[Subscribe(ProfileCreated::class)]
+    public function onProfileCreated(ProfileCreated $event): void
+    {
+    }
+
+    #[Subscribe(ProfileCreated::class)]
+    public function sendWelcomeMail(ProfileCreated $event): void // reported
+    {
+    }
+}
+```
+Running Psalm now produces:
+
+```
+ERROR: InvalidSubscriber - Event ProfileCreated is subscribed by onProfileCreated() and sendWelcomeMail(),
+a subscriber can only listen once to an event.
+```
+The rule reports:
+
+* an event that is subscribed more than once,
+* `Subscribe::ALL` next to single events,
+* more than one method with `#[Setup]`, `#[Teardown]`, `#[OnFailed]` or `#[Cleanup]`,
+* `#[Teardown]` and `#[Cleanup]` in the same subscriber,
+* a method with one of these attributes that is not public,
+* a parameter of a subscribe method without a type or with a union or intersection type.
+
+:::note
+The rule does not check if the library can fill a parameter. That depends on the argument resolvers you have configured.
+:::
+
 ## Configuration
 
 All features are enabled by default. You can turn off single features in the configuration of the plugin
@@ -353,6 +457,8 @@ in your `psalm.xml`:
         <noStateWriteWhenNotApplying>false</noStateWriteWhenNotApplying>
         <invalidApply>false</invalidApply>
         <missingApply>false</missingApply>
+        <invalidHandler>false</invalidHandler>
+        <invalidSubscriber>false</invalidSubscriber>
     </pluginClass>
 </plugins>
 ```
@@ -365,6 +471,8 @@ The rules that report issues can also be configured the same way as other Psalm 
     <PluginIssue name="StateWriteOutsideApply" errorLevel="suppress"/>
     <PluginIssue name="InvalidApply" errorLevel="suppress"/>
     <PluginIssue name="MissingApply" errorLevel="suppress"/>
+    <PluginIssue name="InvalidHandler" errorLevel="suppress"/>
+    <PluginIssue name="InvalidSubscriber" errorLevel="suppress"/>
 </issueHandlers>
 ```
 To ignore a single finding, use `@psalm-suppress` with the same name, for example `@psalm-suppress StateWriteOutsideApply`.
@@ -374,7 +482,8 @@ To ignore a single finding, use `@psalm-suppress` with the same name, for exampl
 With the plugin enabled, Psalm understands your aggregates and subscribers: it stops complaining about properties that are
 initialized through events, it knows that apply methods are used, and it knows the event inside of a message. It also
 reports properties that no apply method ever writes, events that are recorded in an apply method or without one,
-apply methods the library cannot use, and aggregate state that is written outside an apply method.
+apply methods, handlers and subscribers the library cannot use, and aggregate state that is written outside an
+apply method.
 
 ## Learn more
 
