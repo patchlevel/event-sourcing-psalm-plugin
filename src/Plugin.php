@@ -10,28 +10,34 @@ use Psalm\Plugin\RegistrationInterface;
 use SimpleXMLElement;
 
 use function class_exists;
+use function in_array;
+use function strtolower;
+use function trim;
 
 final class Plugin implements PluginEntryPointInterface
 {
+    /** Every feature can be turned off by its name in the configuration of the plugin. */
+    private const FEATURES = [
+        'propertyInitialization' => SuppressAggregateRoot::class,
+        'subscribeMessageType' => SubscribeAttribute::class,
+        'applyMethodUsage' => MarkEntryPoints::class,
+        'noStateWriteWhenNotApplying' => DontWriteStateWhenNotApplying::class,
+        'unusedProperty' => UnusedProperty::class,
+        'noRecordThatWhenApplying' => DontRecordWhenApplying::class,
+        'missingApply' => MissingApplyMethod::class,
+        'invalidApply' => InvalidApplyMethod::class,
+    ];
+
     #[Override]
     public function __invoke(RegistrationInterface $registration, SimpleXMLElement|null $config = null): void
     {
-        class_exists(SuppressAggregateRoot::class);
-        $registration->registerHooksFromClass(SuppressAggregateRoot::class);
+        foreach (self::FEATURES as $name => $hooks) {
+            if ($config !== null && in_array(strtolower(trim((string)$config->{$name})), ['false', '0'], true)) {
+                continue;
+            }
 
-        class_exists(SubscribeAttribute::class);
-        $registration->registerHooksFromClass(SubscribeAttribute::class);
-
-        class_exists(MarkEntryPoints::class);
-        $registration->registerHooksFromClass(MarkEntryPoints::class);
-
-        class_exists(DontWriteStateWhenNotApplying::class);
-        $registration->registerHooksFromClass(DontWriteStateWhenNotApplying::class);
-
-        class_exists(UnusedProperty::class);
-        $registration->registerHooksFromClass(UnusedProperty::class);
-
-        class_exists(DontRecordWhenApplying::class);
-        $registration->registerHooksFromClass(DontRecordWhenApplying::class);
+            class_exists($hooks);
+            $registration->registerHooksFromClass($hooks);
+        }
     }
 }
