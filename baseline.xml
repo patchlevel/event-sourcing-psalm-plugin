@@ -28,6 +28,20 @@
       <code><![CDATA[withoutId]]></code>
     </InvalidHandler>
   </file>
+  <file src="tests/Invalid/InboxProjector.php">
+    <InvalidSubscriber>
+      <code><![CDATA[InboxProjector]]></code>
+      <code><![CDATA[InboxProjector]]></code>
+      <code><![CDATA[notPublic]]></code>
+      <code><![CDATA[onEmailChangedAgain]]></code>
+      <code><![CDATA[setupAgain]]></code>
+      <code><![CDATA[withUnion]]></code>
+      <code><![CDATA[withoutType]]></code>
+    </InvalidSubscriber>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[notPublic]]></code>
+    </PossiblyUnusedMethod>
+  </file>
   <file src="tests/Invalid/InboxService.php">
     <InvalidHandler>
       <code><![CDATA[notPublic]]></code>

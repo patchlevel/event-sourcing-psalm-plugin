@@ -399,6 +399,48 @@ Handlers in other classes are called directly by the library. For them it report
 * a method that is not public,
 * a required parameter after the command or query.
 
+## Invalid subscribers
+
+The library reads the methods of a subscriber the first time it is used and throws if the attributes do not fit
+together. The plugin checks every class with the `#[Subscriber]`, `#[Projector]` or `#[Processor]` attribute:
+
+```php
+use Patchlevel\EventSourcing\Attribute\Projector;
+use Patchlevel\EventSourcing\Attribute\Subscribe;
+
+#[Projector('profile')]
+final class ProfileProjector
+{
+    #[Subscribe(ProfileCreated::class)]
+    public function onProfileCreated(ProfileCreated $event): void
+    {
+    }
+
+    #[Subscribe(ProfileCreated::class)]
+    public function sendWelcomeMail(ProfileCreated $event): void // reported
+    {
+    }
+}
+```
+Running Psalm now produces:
+
+```
+ERROR: InvalidSubscriber - Event ProfileCreated is subscribed by onProfileCreated() and sendWelcomeMail(),
+a subscriber can only listen once to an event.
+```
+The rule reports:
+
+* an event that is subscribed more than once,
+* `Subscribe::ALL` next to single events,
+* more than one method with `#[Setup]`, `#[Teardown]`, `#[OnFailed]` or `#[Cleanup]`,
+* `#[Teardown]` and `#[Cleanup]` in the same subscriber,
+* a method with one of these attributes that is not public,
+* a parameter of a subscribe method without a type or with a union or intersection type.
+
+:::note
+The rule does not check if the library can fill a parameter. That depends on the argument resolvers you have configured.
+:::
+
 ## Configuration
 
 All features are enabled by default. You can turn off single features in the configuration of the plugin
@@ -416,6 +458,7 @@ in your `psalm.xml`:
         <invalidApply>false</invalidApply>
         <missingApply>false</missingApply>
         <invalidHandler>false</invalidHandler>
+        <invalidSubscriber>false</invalidSubscriber>
     </pluginClass>
 </plugins>
 ```
@@ -429,6 +472,7 @@ The rules that report issues can also be configured the same way as other Psalm 
     <PluginIssue name="InvalidApply" errorLevel="suppress"/>
     <PluginIssue name="MissingApply" errorLevel="suppress"/>
     <PluginIssue name="InvalidHandler" errorLevel="suppress"/>
+    <PluginIssue name="InvalidSubscriber" errorLevel="suppress"/>
 </issueHandlers>
 ```
 To ignore a single finding, use `@psalm-suppress` with the same name, for example `@psalm-suppress StateWriteOutsideApply`.

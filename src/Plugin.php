@@ -27,6 +27,7 @@ final class Plugin implements PluginEntryPointInterface
         'missingApply' => MissingApplyMethod::class,
         'invalidApply' => InvalidApplyMethod::class,
         'invalidHandler' => InvalidHandlerMethod::class,
+        'invalidSubscriber' => InvalidSubscriberMethod::class,
     ];
 
     #[Override]
