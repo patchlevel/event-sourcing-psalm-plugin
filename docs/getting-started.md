@@ -290,7 +290,7 @@ The rule reports:
 
 * an event with more than one apply method,
 * an apply method without an event class, neither in the attribute nor as the type of the first parameter,
-* an event that is not a class, for example an interface or a nullable type,
+* an event that is not a class, for example an interface or a scalar type,
 * more than one `#[Apply]` attribute without an event class on a method,
 * `#[Apply]` attributes with and without an event class on the same method,
 * a private apply method in a class that extends `BasicAggregateRoot`, because the library calls it from there,

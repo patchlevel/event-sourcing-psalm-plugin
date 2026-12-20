@@ -11,14 +11,18 @@ use Psalm\Codebase;
 use Psalm\Internal\Analyzer\ClassLikeAnalyzer;
 use Psalm\Storage\ClassLikeStorage;
 use Psalm\Storage\MethodStorage;
+use Psalm\Type\Atomic;
 use Psalm\Type\Atomic\TLiteralClassString;
 use Psalm\Type\Atomic\TLiteralString;
 use Psalm\Type\Atomic\TNamedObject;
 use Psalm\Type\Atomic\TNull;
 use Psalm\Type\Union;
 
+use function array_filter;
 use function array_key_exists;
 use function array_unique;
+use function array_values;
+use function count;
 use function in_array;
 use function sprintf;
 use function strtolower;
@@ -300,9 +304,16 @@ final class ApplyMethods
             return null;
         }
 
+        $atomics = array_values($type->getAtomicTypes());
+
+        // a class that may be null is still a single named type, the library reads the class from it
+        if (count($atomics) === 2 && $type->isNullable()) {
+            $atomics = array_filter($atomics, static fn (Atomic $atomic): bool => !$atomic instanceof TNull);
+        }
+
         $classes = [];
 
-        foreach ($type->getAtomicTypes() as $atomic) {
+        foreach ($atomics as $atomic) {
             if ($atomic instanceof TNamedObject && $atomic->extra_types === []) {
                 $classes[] = $atomic->value;
 

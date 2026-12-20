@@ -83,9 +83,9 @@ final class Mailbox extends BasicAggregateRoot
     }
 
     #[Apply]
-    protected function withNullable(EmailRemoved|null $event): void
+    protected function withScalar(string $event): void
     {
-        $this->email = $event === null ? '' : $event::class;
+        $this->email = $event;
     }
 
     #[Apply]

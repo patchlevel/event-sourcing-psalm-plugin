@@ -39,9 +39,9 @@ final class Contact extends ContactBase
     }
 
     #[Apply]
-    protected function applyEmailVerified(EmailVerified $event): void
+    protected function applyEmailVerified(EmailVerified|null $event): void
     {
-        if (!$event->verified) {
+        if ($event === null || !$event->verified) {
             return;
         }
 

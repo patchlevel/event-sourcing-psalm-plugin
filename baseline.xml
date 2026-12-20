@@ -26,9 +26,8 @@
       <code><![CDATA[applyProfileCreated]]></code>
       <code><![CDATA[mixed]]></code>
       <code><![CDATA[twice]]></code>
-      <code><![CDATA[twice]]></code>
       <code><![CDATA[withInterface]]></code>
-      <code><![CDATA[withNullable]]></code>
+      <code><![CDATA[withScalar]]></code>
       <code><![CDATA[withoutParameter]]></code>
       <code><![CDATA[withoutType]]></code>
     </InvalidApply>
