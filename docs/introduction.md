@@ -1,4 +1,4 @@
-# event-sourcing-psalm-plugin
+# Psalm Plugin for Event Sourcing
 
 A [Psalm](https://psalm.dev/) plugin for the [patchlevel/event-sourcing](https://github.com/patchlevel/event-sourcing) library.
 It teaches Psalm how aggregates and subscribers work so that static analysis stays accurate on event sourced code,
