@@ -5,6 +5,11 @@
       <code><![CDATA[Plugin]]></code>
     </UnusedClass>
   </file>
+  <file src="tests/Invalid/Contact.php">
+    <InvalidApply>
+      <code><![CDATA[Contact]]></code>
+    </InvalidApply>
+  </file>
   <file src="tests/Invalid/EdgeCases.php">
     <RecordThatInApply>
       <code><![CDATA[$this->hook()]]></code>
@@ -14,6 +19,22 @@
       <code><![CDATA[$o->name]]></code>
       <code><![CDATA[$this->name]]></code>
     </StateWriteOutsideApply>
+  </file>
+  <file src="tests/Invalid/Mailbox.php">
+    <InvalidApply>
+      <code><![CDATA[applyEmailChangedAgain]]></code>
+      <code><![CDATA[applyProfileCreated]]></code>
+      <code><![CDATA[mixed]]></code>
+      <code><![CDATA[twice]]></code>
+      <code><![CDATA[withInterface]]></code>
+      <code><![CDATA[withScalar]]></code>
+      <code><![CDATA[withoutParameter]]></code>
+      <code><![CDATA[withoutType]]></code>
+    </InvalidApply>
+    <MissingApply>
+      <code><![CDATA[$self->recordThat(new NameChanged($name))]]></code>
+      <code><![CDATA[$this->recordThat($event)]]></code>
+    </MissingApply>
   </file>
   <file src="tests/Invalid/PersonalInformation.php">
     <MissingConstructor>
