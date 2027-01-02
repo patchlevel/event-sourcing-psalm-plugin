@@ -20,6 +20,46 @@
       <code><![CDATA[$this->name]]></code>
     </StateWriteOutsideApply>
   </file>
+  <file src="tests/Invalid/Inbox.php">
+    <InvalidHandler>
+      <code><![CDATA[createWithoutReturn]]></code>
+      <code><![CDATA[withScalarService]]></code>
+      <code><![CDATA[withWrongId]]></code>
+      <code><![CDATA[withoutId]]></code>
+    </InvalidHandler>
+  </file>
+  <file src="tests/Invalid/InboxProjector.php">
+    <InvalidSubscriber>
+      <code><![CDATA[InboxProjector]]></code>
+      <code><![CDATA[InboxProjector]]></code>
+      <code><![CDATA[notPublic]]></code>
+      <code><![CDATA[onEmailChangedAgain]]></code>
+      <code><![CDATA[setupAgain]]></code>
+      <code><![CDATA[withUnion]]></code>
+      <code><![CDATA[withoutType]]></code>
+    </InvalidSubscriber>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[notPublic]]></code>
+    </PossiblyUnusedMethod>
+  </file>
+  <file src="tests/Invalid/InboxService.php">
+    <InvalidHandler>
+      <code><![CDATA[notPublic]]></code>
+      <code><![CDATA[privateAnswer]]></code>
+      <code><![CDATA[withNullable]]></code>
+      <code><![CDATA[withObject]]></code>
+      <code><![CDATA[withSecondParameter]]></code>
+      <code><![CDATA[withSelf]]></code>
+      <code><![CDATA[withUnion]]></code>
+      <code><![CDATA[withoutParameter]]></code>
+    </InvalidHandler>
+    <PossiblyUnusedMethod>
+      <code><![CDATA[notPublic]]></code>
+    </PossiblyUnusedMethod>
+    <UnusedMethod>
+      <code><![CDATA[privateAnswer]]></code>
+    </UnusedMethod>
+  </file>
   <file src="tests/Invalid/Mailbox.php">
     <InvalidApply>
       <code><![CDATA[applyEmailChangedAgain]]></code>

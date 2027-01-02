@@ -26,6 +26,8 @@ final class Plugin implements PluginEntryPointInterface
         'noRecordThatWhenApplying' => DontRecordWhenApplying::class,
         'missingApply' => MissingApplyMethod::class,
         'invalidApply' => InvalidApplyMethod::class,
+        'invalidHandler' => InvalidHandlerMethod::class,
+        'invalidSubscriber' => InvalidSubscriberMethod::class,
     ];
 
     #[Override]
